@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Меню верхнего уровня -->
+    <menuitem id="menu_tmc_root" name="Снабжение цеха" sequence="100" web_icon="tmc_request,static/description/icon.png"/>
+
+    <!-- Рапорты -->
+    <menuitem id="menu_tmc_daily_reports" name="Рапорты" parent="menu_tmc_root" sequence="10"/>
+    <menuitem id="menu_tmc_daily_report_list" name="Суточные рапорты" parent="menu_tmc_daily_reports" action="action_tmc_daily_report" sequence="10"/>
+
+    <!-- Заявки на ТМЦ -->
+    <menuitem id="menu_tmc_requests" name="Заявки" parent="menu_tmc_root" sequence="20"/>
+    <menuitem id="menu_tmc_request_list" name="Заявки на ТМЦ" parent="menu_tmc_requests" action="action_tmc_request" sequence="10"/>
+
+    <!-- Заявки на закупку -->
+    <menuitem id="menu_tmc_purchase_requests" name="Заявки на закупку" parent="menu_tmc_root" sequence="30"/>
+    <menuitem id="menu_tmc_purchase_request_list" name="Заявки на закупку" parent="menu_tmc_purchase_requests" action="action_tmc_purchase_request" sequence="10"/>
+
+    <!-- Группы закупок -->
+    <menuitem id="menu_tmc_purchase_groups" name="Группы закупки" parent="menu_tmc_root" sequence="40"/>
+    <menuitem id="menu_tmc_purchase_group_list" name="Группы закупок" parent="menu_tmc_purchase_groups" action="action_tmc_purchase_group" sequence="10"/>
+
+    <!-- Приёмки ТМЦ -->
+    <menuitem id="menu_tmc_receipts" name="Приёмки ТМЦ" parent="menu_tmc_root" sequence="50"/>
+    <menuitem id="menu_stock_picking_in" name="Приходные накладные" parent="menu_tmc_receipts" action="stock.action_picking_tree_all" sequence="10" groups="stock.group_stock_user"/>
+
+    <!-- Выдачи в цех -->
+    <menuitem id="menu_tmc_issues" name="Выдачи в цех" parent="menu_tmc_root" sequence="60"/>
+    <menuitem id="menu_tmc_issue_list" name="Выдачи (РН)" parent="menu_tmc_issues" action="action_tmc_request_issued" sequence="10"/>
+
+    <!-- Справочники -->
+    <menuitem id="menu_tmc_config" name="Настройки" parent="menu_tmc_root" sequence="90" groups="base.group_system"/>
+    <menuitem id="menu_tmc_workshops" name="Цеха" parent="menu_tmc_config" action="action_tmc_workshop" sequence="10"/>
+    <menuitem id="menu_tmc_production_orders" name="Производственные заказы" parent="menu_tmc_config" action="action_tmc_production_order" sequence="20"/>
+</odoo>

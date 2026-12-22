@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- ============================================================ -->
+        <!-- Демо-данные модуля "Снабжение цеха: заявки на ТМЦ"          -->
+        <!-- Загружаются автоматически при установке базы с demo-данными -->
+        <!-- Как отключить: см. docs/DISABLE_DEMO_DATA.md                -->
+        <!-- ============================================================ -->
+
+        <!-- Номенклатура -->
+        <record id="product_cnmg" model="product.product">
+            <field name="name">Пластина CNMG 120408</field>
+            <field name="type">consu</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price">450.0</field>
+            <field name="list_price">520.0</field>
+        </record>
+
+        <record id="product_electrodes" model="product.product">
+            <field name="name">Электроды МР-3 (уп)</field>
+            <field name="type">consu</field>
+            <field name="uom_id" ref="uom.product_uom_kgm"/>
+            <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price">280.0</field>
+            <field name="list_price">340.0</field>
+        </record>
+
+        <record id="product_sozh" model="product.product">
+            <field name="name">СОЖ Emulsion 5%</field>
+            <field name="type">consu</field>
+            <field name="uom_id" ref="uom.product_uom_litre"/>
+            <field name="uom_po_id" ref="uom.product_uom_litre"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price">120.0</field>
+            <field name="list_price">150.0</field>
+        </record>
+
+        <record id="product_steel" model="product.product">
+            <field name="name">Катанка 10пс2С8</field>
+            <field name="type">consu</field>
+            <field name="uom_id" ref="uom.product_uom_kgm"/>
+            <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price">65.0</field>
+            <field name="list_price">78.0</field>
+        </record>
+
+        <record id="product_fasteners" model="product.product">
+            <field name="name">Болт М12х40 (DIN 933)</field>
+            <field name="type">consu</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price">8.5</field>
+            <field name="list_price">12.0</field>
+        </record>
+
+        <!-- Поставщики -->
+        <record id="partner_metiz" model="res.partner">
+            <field name="name">ООО «Метиз-Центр»</field>
+            <field name="is_company" eval="True"/>
+            <field name="email">info@metiz-center.example</field>
+            <field name="phone">+7 (495) 123-45-67</field>
+        </record>
+
+        <record id="partner_stanko" model="res.partner">
+            <field name="name">АО «Станкокомплект»</field>
+            <field name="is_company" eval="True"/>
+            <field name="email">sales@stanko.example</field>
+            <field name="phone">+7 (495) 987-65-43</field>
+        </record>
+
+        <!-- Динамическая часть сценария: остатки на складе, заказы,
+             рапорты, заявки, закупки, ТКП — через Python-функцию,
+             т.к. часть документов требует проведения (validate) -->
+        <function name="load_demo_scenario" model="tmc.demo.loader"/>
+
+    </data>
+</odoo>

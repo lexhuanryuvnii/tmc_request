@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tmc_request_wizard_form" model="ir.ui.view">
+        <field name="name">tmc.request.wizard.form</field>
+        <field name="model">tmc.request.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Создание заявок на ТМЦ">
+                <group>
+                    <group>
+                        <field name="daily_report_id" invisible="1"/>
+                        <field name="workshop_id" invisible="1"/>
+                        <field name="production_order_id" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="product_id"/>
+                        <field name="product_uom_id"/>
+                        <field name="quantity"/>
+                        <field name="needed_by"/>
+                    </group>
+                </group>
+                <group string="Примечания">
+                    <field name="notes" nolabel="1" placeholder="Примечания к заявке..."/>
+                </group>
+                <footer>
+                    <button name="action_create" string="Создать заявку" type="object" class="btn-primary"/>
+                    <button string="Отмена" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tmc_return_wizard_form" model="ir.ui.view">
+        <field name="name">tmc.return.wizard.form</field>
+        <field name="model">tmc.return.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Возврат ТМЦ">
+                <group>
+                    <group>
+                        <field name="request_id"/>
+                        <field name="return_qty"/>
+                    </group>
+                </group>
+                <group string="Причина возврата">
+                    <field name="reason" nolabel="1" placeholder="Укажите причину возврата..."/>
+                </group>
+                <footer>
+                    <button name="action_return" string="Вернуть" type="object" class="btn-primary"/>
+                    <button string="Отмена" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

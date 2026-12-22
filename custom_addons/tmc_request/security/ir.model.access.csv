@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tmc_workshop_system,tmc.workshop.system,model_tmc_workshop,base.group_system,1,1,1,1
+access_tmc_brigade_system,tmc.brigade.system,model_tmc_brigade,base.group_system,1,1,1,1
+access_tmc_production_order_system,tmc.production.order.system,model_tmc_production_order,base.group_system,1,1,1,1
+access_tmc_daily_report_system,tmc.daily.report.system,model_tmc_daily_report,base.group_system,1,1,1,1
+access_tmc_request_system,tmc.request.system,model_tmc_request,base.group_system,1,1,1,1
+access_tmc_purchase_request_system,tmc.purchase.request.system,model_tmc_purchase_request,base.group_system,1,1,1,1
+access_tmc_purchase_group_system,tmc.purchase.group.system,model_tmc_purchase_group,base.group_system,1,1,1,1
+access_tmc_vendor_offer_system,tmc.vendor.offer.system,model_tmc_vendor_offer,base.group_system,1,1,1,1
+access_tmc_request_wizard_system,tmc.request.wizard.system,model_tmc_request_wizard,base.group_system,1,1,1,1
+access_tmc_return_wizard,access_tmc_return_wizard,model_tmc_return_wizard,base.group_user,1,1,1,1
+access_tmc_demo_loader_system,tmc.demo.loader.system,model_tmc_demo_loader,base.group_system,1,1,1,1

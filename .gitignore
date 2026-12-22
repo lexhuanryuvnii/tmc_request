@@ -1,0 +1,69 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environment
+venv/
+ENV/
+env/
+.venv
+
+# Odoo
+*.log
+odoo.conf.local
+static/description/index.html
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+/tmp/
+*.tmp
+*.bak
+
+# Project specific (локальные файлы рабочей копии, не для репозитория)
+odoo-server/
+AGENTS.md
+opencode.json
+/reset_admin_password.py
+/load_russian_translations.py
+/RUSSIAN_*.md
+/SCRIPTS_CREATED.md
+/ODOO_SCRIPTS.md
+
+# Внутренняя документация разработки (не для репозитория)
+/custom_addons/tmc_request/*REPORT*.md
+/custom_addons/tmc_request/*STATUS*.md
+/custom_addons/tmc_request/*SUCCESS*.md
+/custom_addons/tmc_request/*SUMMARY*.md
+/custom_addons/tmc_request/*FIXES*.md
+/custom_addons/tmc_request/*TRANSLATION*.md
+/custom_addons/tmc_request/SESSION_*.md
+/custom_addons/tmc_request/TRANSLATIONS.md
+odoo.conf

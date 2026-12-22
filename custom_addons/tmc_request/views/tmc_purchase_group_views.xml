@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tmc_purchase_group_tree" model="ir.ui.view">
+        <field name="name">tmc.purchase.group.tree</field>
+        <field name="model">tmc.purchase.group</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state in ['merged', 'tqp_sent']" decoration-warning="state=='approving'" decoration-muted="state=='rejected'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="product_id"/>
+                <field name="total_quantity"/>
+                <field name="product_uom_id" string="Ед."/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tmc_purchase_group_form" model="ir.ui.view">
+        <field name="name">tmc.purchase.group.form</field>
+        <field name="model">tmc.purchase.group</field>
+        <field name="arch" type="xml">
+            <form string="Группа закупок">
+                <header>
+                    <button name="action_send_tqp" string="Отправить запрос ТКП" type="object" class="btn-primary" invisible="state!='merged'"/>
+                    <button name="action_to_approving" string="На утверждение" type="object" class="btn-primary" invisible="state!='tqp_sent'"/>
+                    <button name="action_approve" string="Утвердить и заказать" type="object" class="btn-primary" invisible="state!='approving'"/>
+                    <button name="action_reject" string="Отклонить" type="object" invisible="state in ['ordered', 'rejected']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="merged,tqp_sent,approving,ordered"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Номер группы"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date"/>
+                            <field name="product_id"/>
+                            <field name="product_uom_id"/>
+                            <field name="total_quantity"/>
+                        </group>
+                        <group>
+                            <field name="selected_offer_id" invisible="not selected_offer_id"/>
+                            <field name="purchase_order_id" invisible="not purchase_order_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Заявки на закупку" name="purchase_requests">
+                            <field name="purchase_request_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="quantity"/>
+                                    <field name="product_uom_id" string="Ед."/>
+                                    <field name="needed_by"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="ТКП" name="vendor_offers">
+                            <field name="vendor_offer_ids">
+                                <list decoration-danger="is_late" decoration-success="is_selected">
+                                    <field name="partner_id"/>
+                                    <field name="price_unit"/>
+                                    <field name="arrival_date"/>
+                                    <field name="is_late" widget="boolean_toggle"/>
+                                    <field name="is_selected" widget="boolean_toggle"/>
+                                </list>
+                                <form string="ТКП">
+                                    <sheet>
+                                        <group>
+                                            <group>
+                                                <field name="name"/>
+                                                <field name="partner_id"/>
+                                                <field name="price_unit"/>
+                                            </group>
+                                            <group>
+                                                <field name="arrival_date"/>
+                                                <field name="is_late"/>
+                                            </group>
+                                        </group>
+                                        <group string="Примечания">
+                                            <field name="notes" nolabel="1"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tmc_purchase_group" model="ir.actions.act_window">
+        <field name="name">Группы закупок</field>
+        <field name="res_model">tmc.purchase.group</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

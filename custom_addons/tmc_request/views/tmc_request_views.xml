@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tmc_request_tree" model="ir.ui.view">
+        <field name="name">tmc.request.tree</field>
+        <field name="model">tmc.request</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state=='draft'" decoration-warning="state in ['clarification', 'issued_partial']" decoration-muted="state in ['rejected', 'closed']">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="workshop_id"/>
+                <field name="product_id"/>
+                <field name="quantity"/>
+                <field name="product_uom_id" string="Ед."/>
+                <field name="needed_by"/>
+                <field name="responsible_id"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tmc_request_form" model="ir.ui.view">
+        <field name="name">tmc.request.form</field>
+        <field name="model">tmc.request</field>
+        <field name="arch" type="xml">
+            <form string="Заявка на ТМЦ">
+                <header>
+                    <button name="action_approve" string="Согласовать" type="object" class="btn-primary" invisible="state!='draft'"/>
+                    <button name="action_clarify" string="Вернуть на уточнение" type="object" invisible="state not in ['draft', 'approved']"/>
+                    <button name="action_reject" string="Отклонить" type="object" invisible="state not in ['draft', 'approved']"/>
+                    <button name="action_to_purchase" string="Передать в закупку" type="object" class="btn-primary" invisible="state!='approved'"/>
+                    <button name="action_to_stock" string="Обеспечить со склада" type="object" class="btn-primary" invisible="state!='approved'"/>
+                    <button name="action_create_picking" string="Создать РН" type="object" class="btn-primary" invisible="state not in ['approved', 'in_stock']"/>
+                    <button name="action_close" string="Закрыть" type="object" class="btn-primary" invisible="state not in ['issued', 'issued_partial']"/>
+                    <button name="action_return" string="Возврат" type="object" invisible="state not in ['issued', 'issued_partial']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,to_purchase,in_stock,issued,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Номер заявки"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date"/>
+                            <field name="daily_report_id"/>
+                            <field name="workshop_id"/>
+                            <field name="production_order_id"/>
+                        </group>
+                        <group>
+                            <field name="responsible_id"/>
+                            <field name="needed_by"/>
+                            <field name="purchase_request_id" invisible="not purchase_request_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Номенклатура">
+                            <field name="product_id"/>
+                            <field name="product_uom_id"/>
+                            <field name="quantity"/>
+                        </group>
+                        <group string="Исполнение">
+                            <field name="issued_qty"/>
+                            <field name="accepted_qty"/>
+                            <field name="return_qty"/>
+                            <field name="picking_id" invisible="not picking_id"/>
+                        </group>
+                    </group>
+                    <group string="Примечания" invisible="not notes">
+                        <field name="notes"/>
+                    </group>
+                    <group string="Причина отклонения / уточнения" invisible="state not in ['clarification', 'rejected']">
+                        <field name="rejection_reason" nolabel="1" placeholder="Укажите причину..."/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tmc_request" model="ir.actions.act_window">
+        <field name="name">Заявки на ТМЦ</field>
+        <field name="res_model">tmc.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Действие для выданных заявок -->
+    <record id="action_tmc_request_issued" model="ir.actions.act_window">
+        <field name="name">Выдачи в цех</field>
+        <field name="res_model">tmc.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', 'in', ['issued', 'issued_partial', 'closed'])]</field>
+    </record>
+</odoo>
