@@ -67,3 +67,4 @@ opencode.json
 /custom_addons/tmc_request/SESSION_*.md
 /custom_addons/tmc_request/TRANSLATIONS.md
 odoo.conf
+COMPLETION_SUMMARY.md

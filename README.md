@@ -152,7 +152,7 @@ tmc_request/
 - [docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md) — допущения, ограничения и условности разработки
 - [scripts/README.md](scripts/README.md) — скрипты управления сервером
 
-## 🎯使用该模块
+## 🎯 Использование модуля
 
 ### 1. Создание суточного рапорта
 
