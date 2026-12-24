@@ -8,7 +8,8 @@ class TmcProductionOrder(models.Model):
     _order = 'name desc'
 
     name = fields.Char('Номер заказа', required=True, copy=False, default=lambda self: self.env['ir.sequence'].next_by_code('tmc.production.order') or '/')
-    workshop_id = fields.Many2one('tmc.workshop', 'Цех', required=True)
+    department_id = fields.Many2one('hr.department', 'Подразделение', required=True,
+                                    help='Цех или бригада, выполняющая заказ')
     product_id = fields.Many2one('product.product', 'Продукция')
     date_start = fields.Date('Дата начала')
     date_end = fields.Date('Дата окончания')

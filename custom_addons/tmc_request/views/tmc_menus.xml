@@ -29,6 +29,5 @@
 
     <!-- Справочники -->
     <menuitem id="menu_tmc_config" name="Настройки" parent="menu_tmc_root" sequence="90" groups="base.group_system"/>
-    <menuitem id="menu_tmc_workshops" name="Цеха" parent="menu_tmc_config" action="action_tmc_workshop" sequence="10"/>
     <menuitem id="menu_tmc_production_orders" name="Производственные заказы" parent="menu_tmc_config" action="action_tmc_production_order" sequence="20"/>
 </odoo>

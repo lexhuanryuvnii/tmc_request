@@ -11,10 +11,10 @@ class TmcDailyReport(models.Model):
 
     name = fields.Char('Номер рапорта', required=True, copy=False, default=lambda self: self.env['ir.sequence'].next_by_code('tmc.daily.report') or '/')
     date = fields.Date('Дата рапорта', required=True, default=fields.Date.today)
-    workshop_id = fields.Many2one('tmc.workshop', 'Цех', required=True)
+    department_id = fields.Many2one('hr.department', 'Подразделение', required=True,
+                                    help='Цех или бригада, составившая рапорт')
     production_order_id = fields.Many2one('tmc.production.order', 'Производственный заказ')
     responsible_id = fields.Many2one('res.users', 'Ответственный мастер', default=lambda self: self.env.user)
-    brigade_id = fields.Many2one('tmc.brigade', 'Бригада')
     shift_hours = fields.Float('Часов в смене', default=8.0)
     output_value = fields.Float('Выполнено', help='Стоимость выполненной работы')
     notes = fields.Text('Примечания')
@@ -58,7 +58,7 @@ class TmcDailyReport(models.Model):
             'target': 'new',
             'context': {
                 'default_daily_report_id': self.id,
-                'default_workshop_id': self.workshop_id.id,
+                'default_department_id': self.department_id.id,
                 'default_production_order_id': self.production_order_id.id,
             },
         }

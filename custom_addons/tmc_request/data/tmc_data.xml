@@ -1,26 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data noupdate="1">
-        <!-- Цеха -->
-        <record id="tmc_workshop_mehansbor" model="tmc.workshop">
+        <!-- Подразделения (Цеха) -->
+        <record id="hr_department_mehansbor" model="hr.department">
             <field name="name">Механосборочный цех №2</field>
-            <field name="code">МЦ-2</field>
+            <field name="tmc_code">МЦ-2</field>
+            <field name="is_tmc_department" eval="True"/>
         </record>
 
-        <record id="tmc_workshop_kuznichny" model="tmc.workshop">
+        <record id="hr_department_kuznichny" model="hr.department">
             <field name="name">Кузнечный цех</field>
-            <field name="code">КЦ-1</field>
+            <field name="tmc_code">КЦ-1</field>
+            <field name="is_tmc_department" eval="True"/>
         </record>
 
-        <!-- Бригады -->
-        <record id="tmc_brigade_1" model="tmc.brigade">
+        <!-- Бригады (дочерние подразделения) -->
+        <record id="hr_department_brigade_1" model="hr.department">
             <field name="name">Бригада №1</field>
-            <field name="workshop_id" ref="tmc_workshop_mehansbor"/>
+            <field name="parent_id" ref="hr_department_mehansbor"/>
+            <field name="is_tmc_department" eval="True"/>
         </record>
 
-        <record id="tmc_brigade_2" model="tmc.brigade">
+        <record id="hr_department_brigade_2" model="hr.department">
             <field name="name">Бригада №2</field>
-            <field name="workshop_id" ref="tmc_workshop_mehansbor"/>
+            <field name="parent_id" ref="hr_department_mehansbor"/>
+            <field name="is_tmc_department" eval="True"/>
         </record>
     </data>
 </odoo>

@@ -22,10 +22,8 @@ class TmcDemoLoader(models.Model):
     @api.model
     def load_demo_scenario(self):
         """Создаёт полный демо-сценарий: заказы, рапорты, заявки, закупки, ТКП."""
-        workshop_mehan = self.env.ref('tmc_request.tmc_workshop_mehansbor')
-        workshop_kuzn = self.env.ref('tmc_request.tmc_workshop_kuznichny')
-        brigade1 = self.env.ref('tmc_request.tmc_brigade_1')
-        brigade2 = self.env.ref('tmc_request.tmc_brigade_2')
+        dept_mehan = self.env.ref('tmc_request.hr_department_mehansbor')
+        dept_kuzn = self.env.ref('tmc_request.hr_department_kuznichny')
 
         products = {
             'cnmg': self.env.ref('tmc_request.product_cnmg'),
@@ -49,7 +47,7 @@ class TmcDemoLoader(models.Model):
         # --- Производственные заказы ---
         po1 = self.env['tmc.production.order'].create({
             'name': 'Заказ ЗП-814',
-            'workshop_id': workshop_mehan.id,
+            'department_id': dept_mehan.id,
             'date_start': today - timedelta(days=30),
             'date_end': today + timedelta(days=60),
             'state': 'confirmed',
@@ -57,7 +55,7 @@ class TmcDemoLoader(models.Model):
         })
         po2 = self.env['tmc.production.order'].create({
             'name': 'Заказ ЗП-815',
-            'workshop_id': workshop_mehan.id,
+            'department_id': dept_mehan.id,
             'date_start': today - timedelta(days=15),
             'date_end': today + timedelta(days=45),
             'state': 'confirmed',
@@ -68,9 +66,8 @@ class TmcDemoLoader(models.Model):
         report_047 = self.env['tmc.daily.report'].create({
             'name': 'СР-%s/047' % today.year,
             'date': today - timedelta(days=1),
-            'workshop_id': workshop_mehan.id,
+            'department_id': dept_mehan.id,
             'production_order_id': po1.id,
-            'brigade_id': brigade1.id,
             'output_value': 125000.0,
             'notes': 'Смена отработана штатно.',
             'state': 'accepted',
@@ -78,9 +75,8 @@ class TmcDemoLoader(models.Model):
         report_048 = self.env['tmc.daily.report'].create({
             'name': 'СР-%s/048' % today.year,
             'date': today,
-            'workshop_id': workshop_mehan.id,
+            'department_id': dept_mehan.id,
             'production_order_id': po2.id,
-            'brigade_id': brigade2.id,
             'output_value': 98000.0,
             'notes': 'Обнаружен расход электродов ниже нормы.',
             'state': 'draft',
@@ -91,7 +87,7 @@ class TmcDemoLoader(models.Model):
             'name': 'ЗМ-00142',
             'date': today,
             'daily_report_id': report_048.id,
-            'workshop_id': workshop_mehan.id,
+            'department_id': dept_mehan.id,
             'production_order_id': po2.id,
             'product_id': products['electrodes'].id,
             'product_uom_id': products['electrodes'].uom_id.id,
@@ -105,7 +101,7 @@ class TmcDemoLoader(models.Model):
             'name': 'ЗМ-00143',
             'date': today - timedelta(days=2),
             'daily_report_id': report_047.id,
-            'workshop_id': workshop_mehan.id,
+            'department_id': dept_mehan.id,
             'production_order_id': po1.id,
             'product_id': products['cnmg'].id,
             'product_uom_id': products['cnmg'].uom_id.id,
@@ -118,7 +114,7 @@ class TmcDemoLoader(models.Model):
             'name': 'ЗМ-00144',
             'date': today - timedelta(days=3),
             'daily_report_id': report_047.id,
-            'workshop_id': workshop_mehan.id,
+            'department_id': dept_mehan.id,
             'production_order_id': po1.id,
             'product_id': products['sozh'].id,
             'product_uom_id': products['sozh'].uom_id.id,
@@ -149,7 +145,7 @@ class TmcDemoLoader(models.Model):
             'name': 'ЗМ-00145',
             'date': today - timedelta(days=5),
             'daily_report_id': report_047.id,
-            'workshop_id': workshop_mehan.id,
+            'department_id': dept_mehan.id,
             'production_order_id': po1.id,
             'product_id': products['sozh'].id,
             'product_uom_id': products['sozh'].uom_id.id,
@@ -183,7 +179,7 @@ class TmcDemoLoader(models.Model):
             'name': 'ЗМ-00146',
             'date': today - timedelta(days=4),
             'daily_report_id': report_047.id,
-            'workshop_id': workshop_mehan.id,
+            'department_id': dept_mehan.id,
             'production_order_id': po1.id,
             'product_id': products['steel'].id,
             'product_uom_id': products['steel'].uom_id.id,
@@ -198,7 +194,7 @@ class TmcDemoLoader(models.Model):
             'name': 'ЗМ-00147',
             'date': today - timedelta(days=6),
             'daily_report_id': report_047.id,
-            'workshop_id': workshop_mehan.id,
+            'department_id': dept_mehan.id,
             'production_order_id': po1.id,
             'product_id': products['fasteners'].id,
             'product_uom_id': products['fasteners'].uom_id.id,
@@ -212,7 +208,7 @@ class TmcDemoLoader(models.Model):
         pr_00125 = self.env['tmc.purchase.request'].create({
             'name': 'ЗК-00125',
             'date': today - timedelta(days=1),
-            'workshop_id': workshop_mehan.id,
+            'department_id': dept_mehan.id,
             'product_id': products['cnmg'].id,
             'product_uom_id': products['cnmg'].uom_id.id,
             'quantity': 50.0,

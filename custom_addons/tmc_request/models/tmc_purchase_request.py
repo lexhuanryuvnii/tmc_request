@@ -11,7 +11,8 @@ class TmcPurchaseRequest(models.Model):
 
     name = fields.Char('Номер заявки', required=True, copy=False, default=lambda self: self.env['ir.sequence'].next_by_code('tmc.purchase.request') or '/')
     date = fields.Date('Дата заявки', required=True, default=fields.Date.today)
-    workshop_id = fields.Many2one('tmc.workshop', 'Цех', required=True)
+    department_id = fields.Many2one('hr.department', 'Подразделение', required=True,
+                                    help='Цех или бригада, инициировавшая закупку')
     production_order_id = fields.Many2one('tmc.production.order', 'Производственный заказ')
     product_id = fields.Many2one('product.product', 'Номенклатура', required=True)
     product_uom_id = fields.Many2one('uom.uom', 'Единица измерения', required=True)

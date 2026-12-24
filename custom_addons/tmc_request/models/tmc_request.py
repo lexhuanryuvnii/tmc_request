@@ -12,7 +12,8 @@ class TmcRequest(models.Model):
     name = fields.Char('Номер заявки', required=True, copy=False, default=lambda self: self.env['ir.sequence'].next_by_code('tmc.request') or '/')
     date = fields.Date('Дата заявки', required=True, default=fields.Date.today)
     daily_report_id = fields.Many2one('tmc.daily.report', 'Суточный рапорт')
-    workshop_id = fields.Many2one('tmc.workshop', 'Цех', required=True)
+    department_id = fields.Many2one('hr.department', 'Подразделение', required=True,
+                                    help='Цех или бригада, для которой создана заявка')
     production_order_id = fields.Many2one('tmc.production.order', 'Производственный заказ')
     product_id = fields.Many2one('product.product', 'Номенклатура', required=True)
     product_uom_id = fields.Many2one('uom.uom', 'Единица измерения', required=True)
@@ -95,7 +96,7 @@ class TmcRequest(models.Model):
                 'product_uom_id': req.product_uom_id.id,
                 'quantity': req.quantity,
                 'needed_by': req.needed_by,
-                'workshop_id': req.workshop_id.id,
+                'department_id': req.department_id.id,
                 'production_order_id': req.production_order_id.id,
                 'request_ids': [(6, 0, req.ids)],
             })
