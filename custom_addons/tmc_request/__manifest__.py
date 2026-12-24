@@ -14,6 +14,7 @@
     'license': 'LGPL-3',
     'depends': ['base', 'mail', 'product', 'uom', 'stock', 'purchase', 'hr', 'mrp'],
     'data': [
+        'security/tmc_groups.xml',
         'security/ir.model.access.csv',
         'data/ir_sequence_data.xml',
         'data/tmc_data.xml',

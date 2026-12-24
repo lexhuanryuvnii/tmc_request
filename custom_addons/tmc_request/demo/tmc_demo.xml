@@ -7,6 +7,42 @@
         <!-- Как отключить: см. docs/DISABLE_DEMO_DATA.md                -->
         <!-- ============================================================ -->
 
+        <!-- Пользователи для ролей модуля ТМЦ -->
+        <record id="user_demo_master" model="res.users">
+            <field name="name">Иван Петров (Мастер МЦ-2)</field>
+            <field name="login">master.mehan</field>
+            <field name="email">master.mehan@example.com</field>
+            <field name="groups_id" eval="[(4, ref('tmc_request.group_tmc_master'))]"/>
+        </record>
+
+        <record id="user_demo_dispatcher" model="res.users">
+            <field name="name">Мария Сидорова (Диспетчер ПДО)</field>
+            <field name="login">dispatcher.pdo</field>
+            <field name="email">dispatcher.pdo@example.com</field>
+            <field name="groups_id" eval="[(4, ref('tmc_request.group_tmc_dispatcher'))]"/>
+        </record>
+
+        <record id="user_demo_buyer" model="res.users">
+            <field name="name">Алексей Козлов (Закупщик)</field>
+            <field name="login">buyer.supply</field>
+            <field name="email">buyer.supply@example.com</field>
+            <field name="groups_id" eval="[(4, ref('tmc_request.group_tmc_buyer'))]"/>
+        </record>
+
+        <record id="user_demo_warehouse" model="res.users">
+            <field name="name">Елена Волкова (Кладовщик)</field>
+            <field name="login">warehouse.main</field>
+            <field name="email">warehouse.main@example.com</field>
+            <field name="groups_id" eval="[(4, ref('tmc_request.group_tmc_warehouse'))]"/>
+        </record>
+
+        <record id="user_demo_manager" model="res.users">
+            <field name="name">Дмитрий Соколов (Руководитель)</field>
+            <field name="login">director.production</field>
+            <field name="email">director.production@example.com</field>
+            <field name="groups_id" eval="[(4, ref('tmc_request.group_tmc_manager'))]"/>
+        </record>
+
         <!-- Номенклатура -->
         <record id="product_cnmg" model="product.product">
             <field name="name">Пластина CNMG 120408</field>

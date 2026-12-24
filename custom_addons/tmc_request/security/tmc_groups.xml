@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Группы пользователей для модуля ТМЦ -->
+        
+        <!-- Мастер цеха / Бригадир -->
+        <record id="group_tmc_master" model="res.groups">
+            <field name="name">ТМЦ: Мастер цеха</field>
+            <field name="category_id" ref="base.module_category_services"/>
+            <field name="comment">Создаёт заявки на ТМЦ и суточные рапорты, видит ТМЦ своего цеха</field>
+            <field name="implied_ids" eval="[(4, ref('hr.group_hr_user')), (4, ref('stock.group_stock_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root'))]"/>
+        </record>
+
+        <!-- Диспетчер ПДО (Производственно-диспетчерский отдел) -->
+        <record id="group_tmc_dispatcher" model="res.groups">
+            <field name="name">ТМЦ: Диспетчер ПДО</field>
+            <field name="category_id" ref="base.module_category_services"/>
+            <field name="comment">Согласует заявки, передаёт в закупку, координирует снабжение</field>
+            <field name="implied_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+        </record>
+
+        <!-- Закупщик -->
+        <record id="group_tmc_buyer" model="res.groups">
+            <field name="name">ТМЦ: Закупщик</field>
+            <field name="category_id" ref="base.module_category_services"/>
+            <field name="comment">Работает с заявками на закупку, оформляет заказы поставщикам</field>
+            <field name="implied_ids" eval="[(4, ref('purchase.group_purchase_user'))]"/>
+        </record>
+
+        <!-- Кладовщик -->
+        <record id="group_tmc_warehouse" model="res.groups">
+            <field name="name">ТМЦ: Кладовщик</field>
+            <field name="category_id" ref="base.module_category_services"/>
+            <field name="comment">Принимает ТМЦ на склад, выдаёт со склада по заявкам</field>
+            <field name="implied_ids" eval="[(4, ref('stock.group_stock_manager'))]"/>
+        </record>
+
+        <!-- Руководитель / Директор -->
+        <record id="group_tmc_manager" model="res.groups">
+            <field name="name">ТМЦ: Руководитель</field>
+            <field name="category_id" ref="base.module_category_services"/>
+            <field name="comment">Утверждает закупки, видит все заявки и отчётность</field>
+            <field name="implied_ids" eval="[
+                (4, ref('group_tmc_dispatcher')),
+                (4, ref('group_tmc_buyer')),
+                (4, ref('purchase.group_purchase_manager'))
+            ]"/>
+        </record>
+    </data>
+</odoo>
