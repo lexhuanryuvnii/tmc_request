@@ -25,6 +25,29 @@ class TmcDemoLoader(models.Model):
         dept_mehan = self.env.ref('tmc_request.hr_department_mehansbor')
         dept_kuzn = self.env.ref('tmc_request.hr_department_kuznichny')
 
+        # --- Склады для подразделений ---
+        # Создаём основные склады для каждого цеха
+        warehouse_mehan = self.env['stock.warehouse'].create({
+            'name': 'Склад МЦ-2',
+            'code': 'WH2',
+            'company_id': self.env.company.id,
+        })
+        warehouse_kuzn = self.env['stock.warehouse'].create({
+            'name': 'Склад КЦ-1',
+            'code': 'WH1',
+            'company_id': self.env.company.id,
+        })
+
+        # Привязываем склады к подразделениям
+        dept_mehan.write({
+            'warehouse_id': warehouse_mehan.id,
+            'location_id': warehouse_mehan.lot_stock_id.id,
+        })
+        dept_kuzn.write({
+            'warehouse_id': warehouse_kuzn.id,
+            'location_id': warehouse_kuzn.lot_stock_id.id,
+        })
+
         products = {
             'cnmg': self.env.ref('tmc_request.product_cnmg'),
             'electrodes': self.env.ref('tmc_request.product_electrodes'),

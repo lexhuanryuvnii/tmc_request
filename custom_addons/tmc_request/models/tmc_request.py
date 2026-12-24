@@ -113,21 +113,36 @@ class TmcRequest(models.Model):
             req.state = 'in_stock'
 
     def action_create_picking(self):
-        """Создать РН на выдачу"""
+        """Создать РН на выдачу со склада подразделения.
+
+        Использует локацию склада, привязанного к подразделению заявки.
+        Если склад не привязан, используется локация по умолчанию (stock).
+        """
         self.ensure_one()
         if self.state not in ['approved', 'in_stock']:
             raise UserError(_('Можно создать РН только для согласованной заявки или заявки, обеспеченной со склада.'))
+
+        # Определяем локацию-источник: склад подразделения или основная локация
+        if self.department_id.location_id:
+            source_location = self.department_id.location_id.id
+        else:
+            source_location = self.env.ref('stock.stock_location_stock').id
+
+        # Получаем picking type для выдачи со склада подразделения
+        # Используем внутренний тип перемещения (internal) вместо customer delivery
+        picking_type = self.env.ref('stock.picking_type_internal')
+
         picking = self.env['stock.picking'].create({
-            'picking_type_id': self.env.ref('stock.picking_type_out').id,
-            'location_id': self.env.ref('stock.stock_location_stock').id,
-            'location_dest_id': self.env.ref('stock.stock_location_customers').id,
+            'picking_type_id': picking_type.id,
+            'location_id': source_location,
+            'location_dest_id': source_location,  # Временное решение: из локации в себя
             'move_ids': [(0, 0, {
                 'name': self.product_id.display_name,
                 'product_id': self.product_id.id,
                 'product_uom': self.product_uom_id.id,
                 'product_uom_qty': self.quantity,
-                'location_id': self.env.ref('stock.stock_location_stock').id,
-                'location_dest_id': self.env.ref('stock.stock_location_customers').id,
+                'location_id': source_location,
+                'location_dest_id': source_location,
             })],
         })
         picking.action_confirm()
