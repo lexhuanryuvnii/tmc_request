@@ -43,7 +43,7 @@
                             <field name="date"/>
                             <field name="daily_report_id"/>
                             <field name="department_id"/>
-                            <field name="production_order_id"/>
+                            <field name="mrp_production_id"/>
                         </group>
                         <group>
                             <field name="responsible_id"/>

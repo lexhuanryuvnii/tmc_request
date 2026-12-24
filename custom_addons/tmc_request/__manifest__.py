@@ -12,12 +12,11 @@
     'author': 'Александр Сажин (ПИ-25М, СФТИ НИЯУ МИФИ)',
     'website': 'https://github.com/lexhuanryuvnii/tmc_request',
     'license': 'LGPL-3',
-    'depends': ['base', 'mail', 'product', 'uom', 'stock', 'purchase', 'hr'],
+    'depends': ['base', 'mail', 'product', 'uom', 'stock', 'purchase', 'hr', 'mrp'],
     'data': [
         'security/ir.model.access.csv',
         'data/ir_sequence_data.xml',
         'data/tmc_data.xml',
-        'views/tmc_production_order_views.xml',
         'views/tmc_daily_report_views.xml',
         'views/tmc_request_views.xml',
         'views/tmc_purchase_request_views.xml',

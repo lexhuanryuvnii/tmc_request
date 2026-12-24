@@ -13,7 +13,8 @@ class TmcDailyReport(models.Model):
     date = fields.Date('Дата рапорта', required=True, default=fields.Date.today)
     department_id = fields.Many2one('hr.department', 'Подразделение', required=True,
                                     help='Цех или бригада, составившая рапорт')
-    production_order_id = fields.Many2one('tmc.production.order', 'Производственный заказ')
+    mrp_production_id = fields.Many2one('mrp.production', 'Производственный заказ',
+                                        help='Связанный производственный заказ (МРЗ)')
     responsible_id = fields.Many2one('res.users', 'Ответственный мастер', default=lambda self: self.env.user)
     shift_hours = fields.Float('Часов в смене', default=8.0)
     output_value = fields.Float('Выполнено', help='Стоимость выполненной работы')
@@ -59,6 +60,6 @@ class TmcDailyReport(models.Model):
             'context': {
                 'default_daily_report_id': self.id,
                 'default_department_id': self.department_id.id,
-                'default_production_order_id': self.production_order_id.id,
+                'default_mrp_production_id': self.mrp_production_id.id,
             },
         }

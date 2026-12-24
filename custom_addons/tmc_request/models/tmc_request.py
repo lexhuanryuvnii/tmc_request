@@ -14,7 +14,8 @@ class TmcRequest(models.Model):
     daily_report_id = fields.Many2one('tmc.daily.report', 'Суточный рапорт')
     department_id = fields.Many2one('hr.department', 'Подразделение', required=True,
                                     help='Цех или бригада, для которой создана заявка')
-    production_order_id = fields.Many2one('tmc.production.order', 'Производственный заказ')
+    mrp_production_id = fields.Many2one('mrp.production', 'Производственный заказ',
+                                        help='Связанный производственный заказ (МРЗ)')
     product_id = fields.Many2one('product.product', 'Номенклатура', required=True)
     product_uom_id = fields.Many2one('uom.uom', 'Единица измерения', required=True)
     quantity = fields.Float('Количество', required=True, digits='Product Unit of Measure')
@@ -97,7 +98,7 @@ class TmcRequest(models.Model):
                 'quantity': req.quantity,
                 'needed_by': req.needed_by,
                 'department_id': req.department_id.id,
-                'production_order_id': req.production_order_id.id,
+                'mrp_production_id': req.mrp_production_id.id,
                 'request_ids': [(6, 0, req.ids)],
             })
             req.purchase_request_id = purchase_request.id

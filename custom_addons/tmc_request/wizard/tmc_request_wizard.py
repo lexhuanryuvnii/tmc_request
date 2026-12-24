@@ -10,7 +10,7 @@ class TmcRequestWizard(models.TransientModel):
     daily_report_id = fields.Many2one('tmc.daily.report', 'Суточный рапорт', required=True)
     department_id = fields.Many2one('hr.department', 'Подразделение', required=True,
                                     help='Цех или бригада, для которой создаётся заявка')
-    production_order_id = fields.Many2one('tmc.production.order', 'Производственный заказ')
+    mrp_production_id = fields.Many2one('tmc.production.order', 'Производственный заказ')
     product_id = fields.Many2one('product.product', 'Номенклатура', required=True)
     product_uom_id = fields.Many2one('uom.uom', 'Единица измерения', required=True)
     quantity = fields.Float('Количество', required=True, digits='Product Unit of Measure')
@@ -33,7 +33,7 @@ class TmcRequestWizard(models.TransientModel):
         request = self.env['tmc.request'].create({
             'daily_report_id': self.daily_report_id.id,
             'department_id': self.department_id.id,
-            'production_order_id': self.production_order_id.id,
+            'mrp_production_id': self.mrp_production_id.id,
             'product_id': self.product_id.id,
             'product_uom_id': self.product_uom_id.id,
             'quantity': self.quantity,

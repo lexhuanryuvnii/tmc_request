@@ -8,7 +8,7 @@
                 <field name="name"/>
                 <field name="date"/>
                 <field name="department_id"/>
-                <field name="production_order_id"/>
+                <field name="mrp_production_id"/>
                 <field name="responsible_id"/>
                 <field name="request_count" widget="badge"/>
                 <field name="state" widget="badge"/>
@@ -35,7 +35,7 @@
                         <group>
                             <field name="date"/>
                             <field name="department_id"/>
-                            <field name="production_order_id"/>
+                            <field name="mrp_production_id"/>
                         </group>
                         <group>
                             <field name="responsible_id"/>

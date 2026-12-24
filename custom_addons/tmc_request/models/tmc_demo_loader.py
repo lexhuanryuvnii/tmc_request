@@ -44,22 +44,38 @@ class TmcDemoLoader(models.Model):
         # для которых в Odoo нет складских остатков (stock.quant).
         # Движения по складу создаются через stock.picking в демо-сценарии.
 
-        # --- Производственные заказы ---
-        po1 = self.env['tmc.production.order'].create({
-            'name': 'Заказ ЗП-814',
-            'department_id': dept_mehan.id,
-            'date_start': today - timedelta(days=30),
-            'date_end': today + timedelta(days=60),
-            'state': 'confirmed',
-            'notes': 'Изготовление корпусных деталей для редукторов.',
+        # --- Производственные заказы (mrp.production) ---
+        # Создаём простые BOM для демонстрации
+        bom_electrodes = self.env['mrp.bom'].create({
+            'product_tmpl_id': products['electrodes'].product_tmpl_id.id,
+            'product_uom_id': products['electrodes'].uom_id.id,
+            'product_qty': 1.0,
+            'type': 'normal',
         })
-        po2 = self.env['tmc.production.order'].create({
-            'name': 'Заказ ЗП-815',
-            'department_id': dept_mehan.id,
-            'date_start': today - timedelta(days=15),
-            'date_end': today + timedelta(days=45),
+        bom_sozh = self.env['mrp.bom'].create({
+            'product_tmpl_id': products['sozh'].product_tmpl_id.id,
+            'product_uom_id': products['sozh'].uom_id.id,
+            'product_qty': 1.0,
+            'type': 'normal',
+        })
+
+        po1 = self.env['mrp.production'].create({
+            'product_id': products['electrodes'].id,
+            'product_qty': 100.0,
+            'product_uom_id': products['electrodes'].uom_id.id,
+            'bom_id': bom_electrodes.id,
+            'date_start': today - timedelta(days=30),
+            'date_finished': today + timedelta(days=60),
             'state': 'confirmed',
-            'notes': 'Серийное производство валов.',
+        })
+        po2 = self.env['mrp.production'].create({
+            'product_id': products['sozh'].id,
+            'product_qty': 50.0,
+            'product_uom_id': products['sozh'].uom_id.id,
+            'bom_id': bom_sozh.id,
+            'date_start': today - timedelta(days=15),
+            'date_finished': today + timedelta(days=45),
+            'state': 'confirmed',
         })
 
         # --- Суточные рапорты ---
@@ -67,7 +83,7 @@ class TmcDemoLoader(models.Model):
             'name': 'СР-%s/047' % today.year,
             'date': today - timedelta(days=1),
             'department_id': dept_mehan.id,
-            'production_order_id': po1.id,
+            'mrp_production_id': po1.id,
             'output_value': 125000.0,
             'notes': 'Смена отработана штатно.',
             'state': 'accepted',
@@ -76,7 +92,7 @@ class TmcDemoLoader(models.Model):
             'name': 'СР-%s/048' % today.year,
             'date': today,
             'department_id': dept_mehan.id,
-            'production_order_id': po2.id,
+            'mrp_production_id': po2.id,
             'output_value': 98000.0,
             'notes': 'Обнаружен расход электродов ниже нормы.',
             'state': 'draft',
@@ -88,7 +104,7 @@ class TmcDemoLoader(models.Model):
             'date': today,
             'daily_report_id': report_048.id,
             'department_id': dept_mehan.id,
-            'production_order_id': po2.id,
+            'mrp_production_id': po2.id,
             'product_id': products['electrodes'].id,
             'product_uom_id': products['electrodes'].uom_id.id,
             'quantity': 145.0,
@@ -102,7 +118,7 @@ class TmcDemoLoader(models.Model):
             'date': today - timedelta(days=2),
             'daily_report_id': report_047.id,
             'department_id': dept_mehan.id,
-            'production_order_id': po1.id,
+            'mrp_production_id': po1.id,
             'product_id': products['cnmg'].id,
             'product_uom_id': products['cnmg'].uom_id.id,
             'quantity': 50.0,
@@ -115,7 +131,7 @@ class TmcDemoLoader(models.Model):
             'date': today - timedelta(days=3),
             'daily_report_id': report_047.id,
             'department_id': dept_mehan.id,
-            'production_order_id': po1.id,
+            'mrp_production_id': po1.id,
             'product_id': products['sozh'].id,
             'product_uom_id': products['sozh'].uom_id.id,
             'quantity': 30.0,
@@ -146,7 +162,7 @@ class TmcDemoLoader(models.Model):
             'date': today - timedelta(days=5),
             'daily_report_id': report_047.id,
             'department_id': dept_mehan.id,
-            'production_order_id': po1.id,
+            'mrp_production_id': po1.id,
             'product_id': products['sozh'].id,
             'product_uom_id': products['sozh'].uom_id.id,
             'quantity': 30.0,
@@ -180,7 +196,7 @@ class TmcDemoLoader(models.Model):
             'date': today - timedelta(days=4),
             'daily_report_id': report_047.id,
             'department_id': dept_mehan.id,
-            'production_order_id': po1.id,
+            'mrp_production_id': po1.id,
             'product_id': products['steel'].id,
             'product_uom_id': products['steel'].uom_id.id,
             'quantity': 12.0,
@@ -195,7 +211,7 @@ class TmcDemoLoader(models.Model):
             'date': today - timedelta(days=6),
             'daily_report_id': report_047.id,
             'department_id': dept_mehan.id,
-            'production_order_id': po1.id,
+            'mrp_production_id': po1.id,
             'product_id': products['fasteners'].id,
             'product_uom_id': products['fasteners'].uom_id.id,
             'quantity': 500.0,

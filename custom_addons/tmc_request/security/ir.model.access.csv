@@ -1,5 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_tmc_production_order_system,tmc.production.order.system,model_tmc_production_order,base.group_system,1,1,1,1
 access_tmc_daily_report_system,tmc.daily.report.system,model_tmc_daily_report,base.group_system,1,1,1,1
 access_tmc_request_system,tmc.request.system,model_tmc_request,base.group_system,1,1,1,1
 access_tmc_purchase_request_system,tmc.purchase.request.system,model_tmc_purchase_request,base.group_system,1,1,1,1
